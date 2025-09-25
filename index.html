@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Previewer</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+  <style>
+    body {
+      padding: 20px;
+      background-color: #f7f7f7;
+    }
+    #editor, #preview {
+      width: 100%;
+      min-height: 200px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    #editor {
+      resize: vertical;
+    }
+    #preview {
+      background-color: #fff;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="text-center">Markdown Previewer</h1>
+  
+  <textarea id="editor"></textarea>
+  
+  <div id="preview"></div>
+</div>
+
+<!-- Marked Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<!-- FreeCodeCamp test script -->
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+<script>
+  // Default markdown content
+  const defaultMarkdown = `# Heading 1
+## Heading 2
+[Link](https://www.freecodecamp.org)
+\`inline code\`
+\`\`\`
+code block
+\`\`\`
+- List item
+> Blockquote
+![Image](https://via.placeholder.com/150)
+**Bold text**
+`;
+
+  const editor = document.getElementById('editor');
+  const preview = document.getElementById('preview');
+
+  // Set default content
+  editor.value = defaultMarkdown;
+  preview.innerHTML = marked.parse(editor.value);
+
+  // Update preview as user types
+  editor.addEventListener('input', () => {
+    preview.innerHTML = marked.parse(editor.value);
+  });
+</script>
+
+</body>
+</html>
